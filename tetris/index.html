@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tetris Enhanced</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="game-info">
+            <h1>Tetris Enhanced</h1>
+            <div class="score-container">
+                <div id="score">Score: 0</div>
+            </div>
+            <div class="button-container">
+                <button id="startButton">Start Game</button>
+                <button id="musicButton" onclick="toggleMusic()" title="Press M to Mute">🔊</button>
+            </div>
+            <div class="controls">
+                <h2>How to Play</h2>
+                <p>← → : Move</p>
+                <p>↑ : Rotate</p>
+                <p>↓ : Soft Drop</p>
+                <p>Space : Hard Drop</p>
+                <p>P : Pause</p>
+                <p>S : Start/Restart</p>
+                <p>M : Toggle Music</p>
+            </div>
+        </div>
+        <canvas id="tetris" width="300" height="600"></canvas>
+    </div>
+    <script src="tetris.js"></script>
+</body>
+</html> 

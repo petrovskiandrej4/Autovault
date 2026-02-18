@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoVault - Your Ultimate Car Blog</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #1a1a1a;
+            color: #fff;
+        }
+
+        header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #ffd700;
+            font-size: 2.5em;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .category {
+            margin-bottom: 20px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+        }
+
+        .category h2 {
+            color: #ffd700;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+            text-align: center;
+        }
+
+        .car-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            padding: 5px;
+        }
+
+        .car-card {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 6px;
+            padding: 10px;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .car-card:hover {
+            transform: scale(1.05);
+        }
+
+        .car-card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+
+        .car-card h3 {
+            color: #ffd700;
+            margin: 8px 0;
+            font-size: 1.1em;
+        }
+
+        .car-card p {
+            color: #fff;
+            font-size: 0.85em;
+            margin-bottom: 8px;
+        }
+
+        .car-card a {
+            display: inline-block;
+            padding: 6px 12px;
+            background: #ffd700;
+            color: #000;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+            font-size: 0.9em;
+        }
+
+        .car-card a:hover {
+            background: #ffed4a;
+        }
+
+        footer {
+            background: #000;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .car-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+            
+            .car-card img {
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Add audio elements -->
+    <audio id="supra-sound" preload="auto">
+        <source src="https://www.soundjay.com/mechanical/sounds/car-engine-1.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="gtr-sound" preload="auto">
+        <source src="https://www.soundjay.com/mechanical/sounds/car-engine-2.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="nsx-sound" preload="auto">
+        <source src="https://www.soundjay.com/mechanical/sounds/car-engine-3.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="mustang-sound" preload="auto">
+        <source src="https://www.soundjay.com/mechanical/sounds/car-engine-4.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="corvette-sound" preload="auto">
+        <source src="https://www.soundjay.com/mechanical/sounds/car-engine-5.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="challenger-sound" preload="auto">
+        <source src="https://www.soundjay.com/mechanical/sounds/car-engine-6.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="porsche-sound" preload="auto">
+        <source src="https://www.soundjay.com/mechanical/sounds/car-engine-7.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="bmw-sound" preload="auto">
+        <source src="https://www.soundjay.com/mechanical/sounds/car-engine-8.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="range-sound" preload="auto">
+        <source src="https://www.soundjay.com/mechanical/sounds/car-engine-9.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="landcruiser-sound" preload="auto">
+        <source src="https://www.soundjay.com/mechanical/sounds/car-engine-10.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="tesla-sound" preload="auto">
+        <source src="https://www.soundjay.com/mechanical/sounds/car-engine-11.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="rolls-sound" preload="auto">
+        <source src="https://www.soundjay.com/mechanical/sounds/car-engine-12.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Add exhaust audio elements -->
+    <audio id="supra-exhaust" preload="auto">
+        <source src="https://cdn.pixabay.com/audio/2022/07/26/audio_12c6b6e7e2.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="gtr-exhaust" preload="auto">
+        <source src="https://cdn.pixabay.com/audio/2022/07/26/audio_12c6b6e7e2.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="nsx-exhaust" preload="auto">
+        <source src="https://cdn.pixabay.com/audio/2022/07/26/audio_12c6b6e7e2.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="mustang-exhaust" preload="auto">
+        <source src="https://cdn.pixabay.com/audio/2022/07/26/audio_12c6b6e7e2.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="corvette-exhaust" preload="auto">
+        <source src="https://cdn.pixabay.com/audio/2022/07/26/audio_12c6b6e7e2.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="challenger-exhaust" preload="auto">
+        <source src="https://cdn.pixabay.com/audio/2022/07/26/audio_12c6b6e7e2.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="porsche-exhaust" preload="auto">
+        <source src="https://cdn.pixabay.com/audio/2022/07/26/audio_12c6b6e7e2.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="bmw-exhaust" preload="auto">
+        <source src="https://cdn.pixabay.com/audio/2022/07/26/audio_12c6b6e7e2.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="range-exhaust" preload="auto">
+        <source src="https://cdn.pixabay.com/audio/2022/07/26/audio_12c6b6e7e2.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="landcruiser-exhaust" preload="auto">
+        <source src="https://cdn.pixabay.com/audio/2022/07/26/audio_12c6b6e7e2.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="tesla-exhaust" preload="auto">
+        <source src="https://cdn.pixabay.com/audio/2022/07/26/audio_12c6b6e7e2.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="rolls-exhaust" preload="auto">
+        <source src="https://cdn.pixabay.com/audio/2022/07/26/audio_12c6b6e7e2.mp3" type="audio/mpeg">
+    </audio>
+    <!-- End exhaust audio elements -->
+
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="logo-container">
+            <div class="logo-text">AutoVault</div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>AutoVault</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" data-en="Home" data-mk="Почетна">Home</a></li>
+                <li><a href="#supercars" data-en="Supercars" data-mk="Суперкари">Supercars</a></li>
+                <li><a href="#hypercars" data-en="Hypercars" data-mk="Хиперкари">Hypercars</a></li>
+                <li><a href="#japanese" data-en="Japanese" data-mk="Јапонски">Japanese</a></li>
+                <li><a href="#american" data-en="American" data-mk="Американски">American</a></li>
+                <li><a href="#sports-cars" data-en="Sports" data-mk="Спортски">Sports</a></li>
+                <li><a href="#suvs" data-en="SUVs" data-mk="SUV">SUVs</a></li>
+                <li><a href="#interesting" data-en="Interesting" data-mk="Интересни">Interesting</a></li>
+                <li><a href="#news" data-en="News" data-mk="Вести">News</a></li>
+                <li><a href="https://AutoVault.com" target="_blank" data-en="Visit Site" data-mk="Посети Сајт">Visit Site</a></li>
+            </ul>
+            <div class="language-switcher">
+                <button class="lang-btn">
+                    <span class="current-lang">EN</span>
+                    <i class="fas fa-globe"></i>
+                </button>
+            </div>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1 data-en="Welcome to AutoVault" data-mk="Добредојдовте во AutoVault">Welcome to AutoVault</h1>
+                <p data-en="Your ultimate destination for car enthusiasts" data-mk="Вашата крајна дестинација за љубители на автомобили">Your ultimate destination for car enthusiasts</p>
+            </div>
+        </section>
+
+        <section id="supercars" class="featured-cars">
+            <div class="section-icon" style="text-align:center; margin-bottom:8px;"><i class="fas fa-flag-checkered fa-2x" title="Supercars"></i></div>
+            <h2 data-en="Featured Supercars" data-mk="Избрани Суперкари">Featured Supercars</h2>
+            <div class="car-grid">
+                <article class="car-card">
+                    <img src="https://www.carscoops.com/wp-content/uploads/2023/03/2023-McLaren-720S-1.jpg" alt="McLaren 720S">
+                    <div class="car-info">
+                        <h3 data-en="McLaren 720S" data-mk="Макларен 720С">McLaren 720S</h3>
+                        <p data-en="British engineering at its finest" data-mk="Британско инженерство во најдобра форма">British engineering at its finest</p>
+                        <div class="card-links">
+                            <a href="mclaren-720s.html" class="read-more" data-en="Read More" data-mk="Прочитај повеќе">Read More</a>
+                            <a href="https://youtu.be/example1" target="_blank" class="video-link" title="Watch Video">
+                                <i class="fas fa-play-circle"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="car-card">
+                    <img src="https://www.carscoops.com/wp-content/uploads/2023/03/2023-Ferrari-F8-Tributo-1.jpg" alt="Ferrari F8 Tributo">
+                    <div class="car-info">
+                        <h3 data-en="Ferrari F8 Tributo" data-mk="Ферари F8 Трибуто">Ferrari F8 Tributo</h3>
+                        <p data-en="Italian supercar excellence" data-mk="Италијанско суперкарско мајсторство">Italian supercar excellence</p>
+                        <div class="card-links">
+                            <a href="ferrari-f8-tributo.html" class="read-more" data-en="Read More" data-mk="Прочитај повеќе">Read More</a>
+                            <a href="https://youtu.be/example2" target="_blank" class="video-link" title="Watch Video">
+                                <i class="fas fa-play-circle"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="car-card">
+                    <img src="https://www.carscoops.com/wp-content/uploads/2023/03/2023-Audi-R8-1.jpg" alt="Audi R8">
+                    <div class="car-info">
+                        <h3 data-en="Audi R8" data-mk="Ауди Р8">Audi R8</h3>
+                        <p data-en="German supercar precision" data-mk="Германска суперкарска прецизност">German supercar precision</p>
+                        <div class="card-links">
+                            <a href="audi-r8.html" class="read-more" data-en="Read More" data-mk="Прочитај повеќе">Read More</a>
+                            <a href="https://youtu.be/example3" target="_blank" class="video-link" title="Watch Video">
+                                <i class="fas fa-play-circle"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="car-card">
+                    <img src="https://www.carscoops.com/wp-content/uploads/2023/03/2023-Porsche-911-GT3-RS-1.jpg" alt="Porsche 911 GT3 RS">
+                    <div class="car-info">
+                        <h3 data-en="Porsche 911 GT3 RS" data-mk="Порше 911 GT3 RS">Porsche 911 GT3 RS</h3>
+                        <p data-en="Track-focused supercar" data-mk="Суперкар фокусиран на патека">Track-focused supercar</p>
+                        <div class="card-links">
+                            <a href="porsche-911-gt3-rs.html" class="read-more" data-en="Read More" data-mk="Прочитај повеќе">Read More</a>
+                            <a href="https://youtu.be/example4" target="_blank" class="video-link" title="Watch Video">
+                                <i class="fas fa-play-circle"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="hypercars" class="featured-cars">
+            <div class="section-icon" style="text-align:center; margin-bottom:8px;"><i class="fas fa-bolt fa-2x" title="Hypercars"></i></div>
+            <h2 data-en="Featured Hypercars" data-mk="Избрани Хиперкари">Featured Hypercars</h2>
+            <div class="car-grid">
+                <article class="car-card">
+                    <img src="https://www.carscoops.com/wp-content/uploads/2023/03/2023-Koenigsegg-Jesko-Absolut-1.jpg" alt="Koenigsegg Jesko">
+                    <div class="car-info">
+                        <h3 data-en="Koenigsegg Jesko" data-mk="Кенигсег Јеско">Koenigsegg Jesko</h3>
+                        <p data-en="1600 horsepower of pure adrenaline" data-mk="1600 коњски сили од чист адреналин">1600 horsepower of pure adrenaline</p>
+                        <div class="card-links">
+                            <a href="koenigsegg-jesko.html" class="read-more" data-en="Read More" data-mk="Прочитај повеќе">Read More</a>
+                            <a href="https://youtu.be/45zERJCxt60" target="_blank" class="video-link" title="Watch Video">
+                                <i class="fas fa-play-circle"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="car-card">
+                    <img src="https://www.carscoops.com/wp-content/uploads/2023/03/2023-Rimac-Nevera-1.jpg" alt="Rimac Nevera">
+                    <div class="car-info">
+                        <h3 data-en="Rimac Nevera" data-mk="Римац Невера">Rimac Nevera</h3>
+                        <p data-en="The future of electric hypercars" data-mk="Иднината на електричните хиперкари">The future of electric hypercars</p>
+                        <div class="card-links">
+                            <a href="rimac-nevera.html" class="read-more" data-en="Read More" data-mk="Прочитај повеќе">Read More</a>
+                            <a href="https://youtu.be/RE_w1-5eHgI" target="_blank" class="video-link" title="Watch Video">
+                                <i class="fas fa-play-circle"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="car-card">
+                    <img src="https://www.carscoops.com/wp-content/uploads/2023/03/2023-Ferrari-SF90-Stradale-1.jpg" alt="Ferrari SF90 Stradale">
+                    <div class="car-info">
+                        <h3 data-en="Ferrari SF90 Stradale" data-mk="Ферари SF90 Страдале">Ferrari SF90 Stradale</h3>
+                        <p data-en="The most powerful Ferrari ever produced" data-mk="Најмоќниот Ферари некогаш произведен">The most powerful Ferrari ever produced</p>
+                        <div class="card-links">
+                            <a href="ferrari-sf90.html" class="read-more" data-en="Read More" data-mk="Прочитај повеќе">Read More</a>
+                            <a href="https://youtu.be/uGUmjA9jj3U" target="_blank" class="video-link" title="Watch Video">
+                                <i class="fas fa-play-circle"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="car-card">
+                    <img src="https://www.carscoops.com/wp-content/uploads/2023/03/2023-Bugatti-Chiron-1.jpg" alt="Bugatti Chiron">
+                    <div class="car-info">
+                        <h3 data-en="Bugatti Chiron" data-mk="Бугати Кирон">Bugatti Chiron</h3>
+                        <p data-en="Breaking speed records with style" data-mk="Кршење на брзински рекорди со стил">Breaking speed records with style</p>
+                        <div class="card-links">
+                            <a href="bugatti-chiron.html" class="read-more" data-en="Read More" data-mk="Прочитај повеќе">Read More</a>
+                            <a href="https://youtu.be/3QOrOf8p9e8" target="_blank" class="video-link" title="Watch Video">
+                                <i class="fas fa-play-circle"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="japanese" class="featured-cars">
+            <div class="section-icon" style="text-align:center; margin-bottom:8px;"><i class="fas fa-fan fa-2x" title="Japanese"></i></div>
+            <h2 data-en="Japanese Performance" data-mk="Јапонски Перформанси">Japanese Performance</h2>
+            <div class="car-grid">
+                <article class="car-card">
+                    <img src="https://www.carscoops.com/wp-content/uploads/2023/03/2023-Toyota-Supra-1.jpg" alt="Toyota Supra">
+                    <div class="car-info">
+                        <h3 data-en="Toyota Supra" data-mk="Тојота Супра">Toyota Supra</h3>
+                        <p data-en="Iconic Japanese sports car with BMW engineering" data-mk="Иконичен Јапонски спортски автомобил со BMW инженерство">Iconic Japanese sports car with BMW engineering</p>
+                        <div class="card-links">
+                            <a href="toyota-supra.html" class="read-more" data-en="Read More" data-mk="Прочитај повеќе">Read More</a>
+                            <a href="https://youtu.be/example2" target="_blank" class="video-link" title="Watch Video">
+                                <i class="fas fa-play-circle"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="car-card">
+                    <img src="https://www.carscoops.com/wp-content/uploads/2023/03/2023-Nissan-GT-R-Nismo-1.jpg" alt="Nissan GT-R">
+                    <div class="car-info">
+                        <h3 data-en="Nissan GT-R" data-mk="Нисан GT-R">Nissan GT-R</h3>
+                        <p data-en="Godzilla - The ultimate Japanese supercar" data-mk="Годзила - Крајниот Јапонски суперкар">Godzilla - The ultimate Japanese supercar</p>
+                        <div class="card-links">
+                            <a href="nissan-gtr.html" class="read-more" data-en="Read More" data-mk="Прочитај повеќе">Read More</a>
+                            <a href="https://youtu.be/example1" target="_blank" class="video-link" title="Watch Video">
+                                <i class="fas fa-play-circle"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="car-card">
+                    <img src="https://www.carscoops.com/wp-content/uploads/2023/03/2023-Acura-NSX-Type-S-1.jpg" alt="Honda NSX">
+                    <div class="car-info">
+                        <h3 data-en="Honda NSX" data-mk="Хонда NSX">Honda NSX</h3>
+                        <p data-en="Hybrid supercar with cutting-edge technology" data-mk="Хибридни спортски автомобил со напредна технологија">Hybrid supercar with cutting-edge technology</p>
+                        <div class="card-links">
+                            <a href="honda-nsx.html" class="read-more" data-en="Read More" data-mk="Прочитај повеќе">Read More</a>
+                            <a href="https://youtu.be/example3" target="_blank" class="video-link" title="Watch Video">
+                                <i class="fas fa-play-circle"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <div class="why-choose" style="margin-top: 30px; padding: 20px; background: rgba(255, 255, 255, 0.1); border-radius: 10px;">
+                <h3 style="color: #ffd700; margin-bottom: 15px;">Why Choose Japanese Cars?</h3>
+                <p>Japanese cars are renowned for their exceptional reliability, innovative technology, and outstanding performance. They combine cutting-edge engineering with practical daily usability, making them perfect for both enthusiasts and everyday drivers. From the legendary Toyota Supra to the mighty Nissan GT-R, Japanese manufacturers continue to push the boundaries of automotive excellence.</p>
+            </div>
+        </section>
+
+        <section id="american" class="featured-cars">
+            <div class="section-icon" style="text-align:center; margin-bottom:8px;"><i class="fas fa-flag-usa fa-2x" title="American"></i></div>
+            <h2 data-en="American Muscle" data-mk="Американски Мускул">American Muscle</h2>
+            <div class="car-grid">
+                <article class="car-card">
+                    <img src="https://www.carscoops.com/wp-content/uploads/2023/03/2023-Ford-Mustang-Dark-Horse-1.jpg" alt="Ford Mustang">
+                    <div class="car-info">
+                        <h3>Ford Mustang</h3>
+                        <p>Iconic American muscle car with powerful V8 engine</p>
+                        <a href="ford-mustang.html">Read More</a>
+                    </div>
+                </article>
+                <article class="car-card">
+                    <img src="https://www.carscoops.com/wp-content/uploads/2023/03/2023-Chevrolet-Corvette-Z06-1.jpg" alt="Chevrolet Corvette">
+                    <div class="car-info">
+                        <h3>Chevrolet Corvette</h3>
+                        <p>Mid-engine supercar with stunning performance</p>
+                        <a href="chevrolet-corvette.html">Read More</a>
+                    </div>
+                </article>
+                <article class="car-card">
+                    <img src="https://www.carscoops.com/wp-content/uploads/2023/03/2023-Dodge-Challenger-SRT-Super-Stock-1.jpg" alt="Dodge Challenger">
+                    <div class="car-info">
+                        <h3>Dodge Challenger</h3>
+                        <p>Modern muscle car with aggressive styling</p>
+                        <a href="dodge-challenger.html">Read More</a>
+                    </div>
+                </article>
+            </div>
+            <div class="why-choose" style="margin-top: 30px; padding: 20px; background: rgba(255, 255, 255, 0.1); border-radius: 10px;">
+                <h3 style="color: #ffd700; margin-bottom: 15px;">Why Choose American Cars?</h3>
+                <p>American cars represent raw power, bold styling, and a rich automotive heritage. From the iconic Ford Mustang to the revolutionary Chevrolet Corvette, American manufacturers have created some of the most influential and exciting cars in history. These vehicles offer an unbeatable combination of performance, comfort, and value, making them favorites among car enthusiasts worldwide.</p>
+            </div>
+        </section>
+
+        <section id="sports-cars" class="featured-cars">
+            <div class="section-icon" style="text-align:center; margin-bottom:8px;"><i class="fas fa-tachometer-alt fa-2x" title="Sports Cars"></i></div>
+            <h2 data-en="Sports Cars" data-mk="Спортски Автомобили">Sports Cars</h2>
+            <div class="car-grid">
+                <article class="car-card">
+                    <img src="https://www.carscoops.com/wp-content/uploads/2023/03/2023-BMW-M4-Competition-1.jpg" alt="BMW M4 Competition">
+                    <div class="car-info">
+                        <h3 data-en="BMW M4 Competition" data-mk="БМВ М4 Компетишн">BMW M4 Competition</h3>
+                        <p data-en="High-performance luxury sports car" data-mk="Високо-перформансен луксузен спортски автомобил">High-performance luxury sports car</p>
+                        <div class="card-links">
+                            <a href="bmw-m4-competition.html" class="read-more" data-en="Read More" data-mk="Прочитај повеќе">Read More</a>
+                            <a href="https://youtu.be/example4" target="_blank" class="video-link" title="Watch Video">
+                                <i class="fas fa-play-circle"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="car-card">
+                    <img src="https://www.carscoops.com/wp-content/uploads/2023/03/2023-Mercedes-AMG-C63-S-1.jpg" alt="Mercedes-AMG C63 S">
+                    <div class="car-info">
+                        <h3 data-en="Mercedes-AMG C63 S" data-mk="Мерцедес-АМГ Ц63 С">Mercedes-AMG C63 S</h3>
+                        <p data-en="Powerful luxury sports sedan" data-mk="Моќен луксузен спортски седан">Powerful luxury sports sedan</p>
+                        <div class="card-links">
+                            <a href="mercedes-amg-c63s.html" class="read-more" data-en="Read More" data-mk="Прочитај повеќе">Read More</a>
+                            <a href="https://youtu.be/example5" target="_blank" class="video-link" title="Watch Video">
+                                <i class="fas fa-play-circle"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="car-card">
+                    <img src="https://www.carscoops.com/wp-content/uploads/2023/03/2023-Toyota-GR86-1.jpg" alt="Toyota GR86">
+                    <div class="car-info">
+                        <h3 data-en="Toyota GR86" data-mk="Тојота GR86">Toyota GR86</h3>
+                        <p data-en="Lightweight, rear-wheel-drive sports coupe" data-mk="Лесно спортско купе со погон на задни тркала">Lightweight, rear-wheel-drive sports coupe</p>
+                        <div class="card-links">
+                            <a href="toyota-gr86.html" class="read-more" data-en="Read More" data-mk="Прочитај повеќе">Read More</a>
+                            <a href="https://youtu.be/2b1i_6KQWnA" target="_blank" class="video-link" title="Watch Video">
+                                <i class="fas fa-play-circle"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="car-card">
+                    <img src="https://www.carscoops.com/wp-content/uploads/2023/03/2023-Mazda-MX-5-Miata-1.jpg" alt="Mazda MX-5 Miata">
+                    <div class="car-info">
+                        <h3 data-en="Mazda MX-5 Miata" data-mk="Мазда MX-5 Миата">Mazda MX-5 Miata</h3>
+                        <p data-en="The world's best-selling roadster" data-mk="Најпродаван роудстер во светот">The world's best-selling roadster</p>
+                        <div class="card-links">
+                            <a href="mazda-mx-5-miata.html" class="read-more" data-en="Read More" data-mk="Прочитај повеќе">Read More</a>
+                            <a href="https://youtu.be/3n1jPI4kv5I" target="_blank" class="video-link" title="Watch Video">
+                                <i class="fas fa-play-circle"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="car-card">
+                    <img src="https://www.carscoops.com/wp-content/uploads/2023/03/2023-Porsche-718-Cayman-1.jpg" alt="Porsche 718 Cayman">
+                    <div class="car-info">
+                        <h3 data-en="Porsche 718 Cayman" data-mk="Порше 718 Кајман">Porsche 718 Cayman</h3>
+                        <p data-en="Mid-engine sports car with precision handling" data-mk="Средно-моторен спортски автомобил со прецизно управување">Mid-engine sports car with precision handling</p>
+                        <div class="card-links">
+                            <a href="porsche-718-cayman.html" class="read-more" data-en="Read More" data-mk="Прочитај повеќе">Read More</a>
+                            <a href="https://youtu.be/4QK4kQ8Q2wA" target="_blank" class="video-link" title="Watch Video">
+                                <i class="fas fa-play-circle"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="suvs" class="featured-cars">
+            <div class="section-icon" style="text-align:center; margin-bottom:8px;"><i class="fas fa-car-side fa-2x" title="SUVs"></i></div>
+            <h2 data-en="Performance SUVs" data-mk="Перформанс SUV">Performance SUVs</h2>
+            <div class="car-grid">
+                <article class="car-card">
+                    <img src="https://www.carscoops.com/wp-content/uploads/2023/03/2023-Lamborghini-Urus-1.jpg" alt="Lamborghini Urus">
+                    <div class="car-info">
+                        <h3 data-en="Lamborghini Urus" data-mk="Ламборгини Урус">Lamborghini Urus</h3>
+                        <p data-en="The super SUV" data-mk="Супер SUV">The super SUV</p>
+                        <div class="card-links">
+                            <a href="lamborghini-urus.html" class="read-more" data-en="Read More" data-mk="Прочитај повеќе">Read More</a>
+                            <a href="https://youtu.be/0Kjsuo7vCbo" target="_blank" class="video-link" title="Watch Video">
+                                <i class="fas fa-play-circle"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="car-card">
+                    <img src="https://www.carscoops.com/wp-content/uploads/2023/03/2023-Porsche-Cayenne-Turbo-GT-1.jpg" alt="Porsche Cayenne Turbo GT">
+                    <div class="car-info">
+                        <h3 data-en="Porsche Cayenne Turbo GT" data-mk="Порше Кајен Турбо GT">Porsche Cayenne Turbo GT</h3>
+                        <p data-en="The fastest SUV around the Nürburgring" data-mk="Најбрзиот SUV на Нурбургринг">The fastest SUV around the Nürburgring</p>
+                        <div class="card-links">
+                            <a href="https://www.porsche.com/models/cayenne/cayenne-turbo-gt/" target="_blank" class="read-more" data-en="Read More" data-mk="Прочитај повеќе">Read More</a>
+                            <a href="https://youtu.be/fcjz-1BIgq4" target="_blank" class="video-link" title="Watch Video">
+                                <i class="fas fa-play-circle"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <div class="why-choose" style="margin-top: 30px; padding: 20px; background: rgba(255, 255, 255, 0.1); border-radius: 10px;">
+                <h3 style="color: #ffd700; margin-bottom: 15px;">Why Choose SUVs?</h3>
+                <p>SUVs offer the perfect combination of versatility, comfort, and capability. From the luxurious Range Rover to the rugged Toyota Land Cruiser, these vehicles provide ample space, advanced technology, and the ability to tackle any terrain. Modern SUVs combine practicality with premium features, making them ideal for families and adventure seekers alike.</p>
+            </div>
+        </section>
+
+        <section id="interesting" class="featured-cars">
+            <div class="section-icon" style="text-align:center; margin-bottom:8px;"><i class="fas fa-star fa-2x" title="Interesting"></i></div>
+            <h2 data-en="Interesting Cars" data-mk="Интересни Автомобили">Interesting Cars</h2>
+            <div class="car-grid">
+                <article class="car-card">
+                    <img src="https://www.carscoops.com/wp-content/uploads/2023/03/2023-Pagani-Huayra-R-1.jpg" alt="Pagani Huayra R">
+                    <div class="car-info">
+                        <h3 data-en="Pagani Huayra R" data-mk="Пагани Хуаира R">Pagani Huayra R</h3>
+                        <p data-en="Track-only V12 masterpiece" data-mk="V12 ремек-дело само за патека">Track-only V12 masterpiece</p>
+                        <div class="card-links">
+                            <a href="pagani-huayra-r.html" class="read-more" data-en="Read More" data-mk="Прочитај повеќе">Read More</a>
+                            <a href="https://youtu.be/-ZHJw9lWIc4" target="_blank" class="video-link" title="Watch Video">
+                                <i class="fas fa-play-circle"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="car-card">
+                    <img src="https://www.carscoops.com/wp-content/uploads/2023/03/2023-Aston-Martin-Valkyrie-1.jpg" alt="Aston Martin Valkyrie">
+                    <div class="car-info">
+                        <h3 data-en="Aston Martin Valkyrie" data-mk="Астон Мартин Валкири">Aston Martin Valkyrie</h3>
+                        <p data-en="F1-inspired hypercar" data-mk="Хиперкар инспириран од Ф1">F1-inspired hypercar</p>
+                        <div class="card-links">
+                            <a href="aston-martin-valkyrie.html" class="read-more" data-en="Read More" data-mk="Прочитај повеќе">Read More</a>
+                            <a href="https://youtu.be/n68z7e8YGGs" target="_blank" class="video-link" title="Watch Video">
+                                <i class="fas fa-play-circle"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="car-card">
+                    <img src="https://www.carscoops.com/wp-content/uploads/2023/03/2023-Koenigsegg-Gemera-1.jpg" alt="Koenigsegg Gemera">
+                    <div class="car-info">
+                        <h3 data-en="Koenigsegg Gemera" data-mk="Кенигсег Гемера">Koenigsegg Gemera</h3>
+                        <p data-en="World's first Mega-GT" data-mk="Првиот Мега-GT во светот">World's first Mega-GT</p>
+                        <div class="card-links">
+                            <a href="koenigsegg-gemera.html" class="read-more" data-en="Read More" data-mk="Прочитај повеќе">Read More</a>
+                            <a href="https://youtu.be/1mPmCDS66Qc" target="_blank" class="video-link" title="Watch Video">
+                                <i class="fas fa-play-circle"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="car-card">
+                    <img src="https://www.carscoops.com/wp-content/uploads/2023/03/2023-Gordon-Murray-T50-1.jpg" alt="Gordon Murray T.50">
+                    <div class="car-info">
+                        <h3 data-en="Gordon Murray T.50" data-mk="Гордон Мареј T.50">Gordon Murray T.50</h3>
+                        <p data-en="The ultimate analog supercar" data-mk="Крајниот аналоген суперкар">The ultimate analog supercar</p>
+                        <div class="card-links">
+                            <a href="gordon-murray-t50.html" class="read-more" data-en="Read More" data-mk="Прочитај повеќе">Read More</a>
+                            <a href="https://youtu.be/o4yZs3QYbPk" target="_blank" class="video-link" title="Watch Video">
+                                <i class="fas fa-play-circle"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="car-card">
+                    <img src="https://www.carscoops.com/wp-content/uploads/2023/03/2023-Czinger-21C-1.jpg" alt="Czinger 21C">
+                    <div class="car-info">
+                        <h3 data-en="Czinger 21C" data-mk="Цзингер 21C">Czinger 21C</h3>
+                        <p data-en="3D-printed hypercar" data-mk="3D-печатениот хиперкар">3D-printed hypercar</p>
+                        <div class="card-links">
+                            <a href="czinger-21c.html" class="read-more" data-en="Read More" data-mk="Прочитај повеќе">Read More</a>
+                            <a href="https://youtu.be/8ybNkgC0eHY" target="_blank" class="video-link" title="Watch Video">
+                                <i class="fas fa-play-circle"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="car-card">
+                    <img src="https://www.carscoops.com/wp-content/uploads/2023/03/2023-Pininfarina-Battista-1.jpg" alt="Pininfarina Battista">
+                    <div class="car-info">
+                        <h3 data-en="Pininfarina Battista" data-mk="Пининфарина Батиста">Pininfarina Battista</h3>
+                        <p data-en="Electric hypercar masterpiece" data-mk="Електрично хиперкар ремек-дело">Electric hypercar masterpiece</p>
+                        <div class="card-links">
+                            <a href="pininfarina-battista.html" class="read-more" data-en="Read More" data-mk="Прочитај повеќе">Read More</a>
+                            <a href="https://youtu.be/DrlyIEjEcss" target="_blank" class="video-link" title="Watch Video">
+                                <i class="fas fa-play-circle"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="car-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6e/Tesla_Model_S_Plaid_IMG_0066.jpg" alt="Tesla Model S Plaid">
+                    <div class="car-info">
+                        <h3 data-en="Tesla Model S Plaid" data-mk="Тесла Модел S Плејд">Tesla Model S Plaid</h3>
+                        <p data-en="Record-breaking electric sedan" data-mk="Електричен седан со рекордни перформанси">Record-breaking electric sedan</p>
+                        <div class="card-links">
+                            <a href="tesla-model-s-plaid.html" class="read-more" data-en="Read More" data-mk="Прочитај повеќе">Read More</a>
+                            <a href="https://youtu.be/4W8_8i5XkJc" target="_blank" class="video-link" title="Watch Video">
+                                <i class="fas fa-play-circle"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="car-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/2/2e/Rolls-Royce_Phantom_Series_II_Genewa_2012.JPG" alt="Rolls-Royce Phantom">
+                    <div class="car-info">
+                        <h3 data-en="Rolls-Royce Phantom" data-mk="Ролс-Ројс Фантом">Rolls-Royce Phantom</h3>
+                        <p data-en="The epitome of luxury motoring" data-mk="Врвот на луксузното возење">The epitome of luxury motoring</p>
+                        <div class="card-links">
+                            <a href="rolls-royce-phantom.html" class="read-more" data-en="Read More" data-mk="Прочитај повеќе">Read More</a>
+                            <a href="https://youtu.be/1QnT2MUZ0p8" target="_blank" class="video-link" title="Watch Video">
+                                <i class="fas fa-play-circle"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="car-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Citroen_2CV_6_Charleston_1982.jpg" alt="Citroën 2CV">
+                    <div class="car-info">
+                        <h3 data-en="Citroën 2CV" data-mk="Ситроен 2CV">Citroën 2CV</h3>
+                        <p data-en="Iconic French people's car" data-mk="Иконичен француски народен автомобил">Iconic French people's car</p>
+                        <div class="card-links">
+                            <a href="citroen-2cv.html" class="read-more" data-en="Read More" data-mk="Прочитај повеќе">Read More</a>
+                            <a href="https://youtu.be/0vQn5Qw2r6g" target="_blank" class="video-link" title="Watch Video">
+                                <i class="fas fa-play-circle"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="car-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/DeLorean_DMC-12_%281%29.jpg" alt="DeLorean DMC-12">
+                    <div class="car-info">
+                        <h3 data-en="DeLorean DMC-12" data-mk="Делореан DMC-12">DeLorean DMC-12</h3>
+                        <p data-en="Futuristic icon with gullwing doors" data-mk="Футуристичка икона со gullwing врати">Futuristic icon with gullwing doors</p>
+                        <div class="card-links">
+                            <a href="delorean-dmc-12.html" class="read-more" data-en="Read More" data-mk="Прочитај повеќе">Read More</a>
+                            <a href="https://youtu.be/sGbxmsDFVnE" target="_blank" class="video-link" title="Watch Video">
+                                <i class="fas fa-play-circle"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <div class="why-choose" style="margin-top: 30px; padding: 20px; background: rgba(255, 255, 255, 0.1); border-radius: 10px;">
+                <h3 style="color: #ffd700; margin-bottom: 15px;">Why Choose Rare and Interesting Cars?</h3>
+                <p>Rare and interesting cars represent the pinnacle of automotive innovation and exclusivity. From the revolutionary Tesla Model S Plaid to the luxurious Rolls-Royce Phantom, these vehicles push the boundaries of what's possible in automotive design and technology. They offer unique features, exceptional craftsmanship, and a sense of exclusivity that sets them apart from conventional vehicles.</p>
+            </div>
+        </section>
+
+        <section id="news" class="latest-news">
+            <h2 data-en="Latest News" data-mk="Најнови Вести">Latest News</h2>
+            <div class="news-grid">
+                <article class="news-card">
+                    <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80" alt="Assembly line at a Chinese car factory">
+                    <div class="news-info">
+                        <h3 data-en="China's October car sales slip as subsidies fade" data-mk="Продажбите на автомобили во Кина во октомври опаѓаат со намалувањето на субвенциите">China's October car sales slip as subsidies fade</h3>
+                        <p data-en="Automakers brace for softer demand after government incentives wind down" data-mk="Автопроизводителите се подготвуваат за послаба побарувачка по истекот на владините стимулации">Automakers brace for softer demand after government incentives wind down</p>
+                        <span class="date">10.11.2025</span>
+                        <a href="https://www.reuters.com/world/asia-pacific/chinas-car-sales-october-fall-08-yy-2025-11-10/?utm_source=openai" target="_blank" class="read-more" data-en="Read More" data-mk="Прочитај повеќе">Read More</a>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=80" alt="CarMax dealership storefront">
+                    <div class="news-info">
+                        <h3 data-en="CarMax CEO Bill Nash to depart amid sales slump" data-mk="Извршниот директор на CarMax, Бил Наш, си заминува поради пад на продажбата">CarMax CEO Bill Nash to depart amid sales slump</h3>
+                        <p data-en="Used-car giant warns of weaker holiday-quarter earnings and rising credit stress" data-mk="Продавачот на половни автомобили предупредува на послаби празнични приходи и зголемен кредитен притисок">Used-car giant warns of weaker holiday-quarter earnings and rising credit stress</p>
+                        <span class="date">06.11.2025</span>
+                        <a href="https://www.reuters.com/sustainability/boards-policy-regulation/carmaxs-longtime-ceo-bill-nash-depart-shares-drop-2025-11-06/?utm_source=openai" target="_blank" class="read-more" data-en="Read More" data-mk="Прочитај повеќе">Read More</a>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <img src="https://images.unsplash.com/photo-1518552781624-5cee1fcb80cf?auto=format&fit=crop&w=1200&q=80" alt="European Union flags in front of a modern building">
+                    <div class="news-info">
+                        <h3 data-en="EU industry chief urges shield against Chinese rivals" data-mk="Еврокомесарот за индустрија бара заштита од кинеската конкуренција">EU industry chief urges shield against Chinese rivals</h3>
+                        <p data-en="Calls to revisit the 2035 zero-emission target and boost small EV production" data-mk="Бара преиспитување на рокот за нулта емисија до 2035 и поттик за производство на мали електрични возила">Calls to revisit the 2035 zero-emission target and boost small EV production</p>
+                        <span class="date">07.11.2025</span>
+                        <a href="https://www.reuters.com/world/china/eu-must-protect-car-industry-chinese-rivals-commissioner-says-2025-11-07/?utm_source=openai" target="_blank" class="read-more" data-en="Read More" data-mk="Прочитај повеќе">Read More</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 data-en="About AutoVault" data-mk="За AutoVault">About AutoVault</h3>
+                <p data-en="Your ultimate destination for car enthusiasts" data-mk="Вашата крајна дестинација за љубители на автомобили">Your ultimate destination for car enthusiasts</p>
+            </div>
+            <div class="footer-section">
+                <h3 data-en="Follow Us" data-mk="Следете нè">Follow Us</h3>
+                <div style="display: flex; justify-content: center; margin: 15px 0;">
+                    <div class="social-links" style="display: flex; gap: 20px;">
+                        <a href="#" target="_blank" title="Facebook"><i class="fab fa-facebook fa-2x"></i></a>
+                        <a href="#" target="_blank" title="Twitter"><i class="fab fa-twitter fa-2x"></i></a>
+                        <a href="#" target="_blank" title="Instagram"><i class="fab fa-instagram fa-2x"></i></a>
+                        <a href="#" target="_blank" title="YouTube"><i class="fab fa-youtube fa-2x"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AutoVault. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+    <script src="./news-feed.js"></script>
+    <script>
+        // Loading Screen Animation
+        window.addEventListener('load', () => {
+            const loadingScreen = document.querySelector('.loading-screen');
+            setTimeout(() => {
+                loadingScreen.classList.add('fade-out');
+            }, 2000);
+        });
+
+        // Content Animation
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const elementsToAnimate = document.querySelectorAll('.hero-content, .car-card, .news-card');
+            elementsToAnimate.forEach(element => {
+                observer.observe(element);
+            });
+        });
+
+        // Function to handle car hover sounds
+        function setupCarHoverSounds() {
+            const carCards = document.querySelectorAll('.car-card');
+            
+            carCards.forEach(card => {
+                const carName = card.querySelector('h3').textContent.toLowerCase();
+                const soundId = carName.replace(/\s+/g, '-') + '-sound';
+                const exhaustId = carName.replace(/\s+/g, '-') + '-exhaust';
+                const sound = document.getElementById(soundId);
+                const exhaust = document.getElementById(exhaustId);
+                
+                card.addEventListener('mouseenter', () => {
+                    if (sound) {
+                        sound.currentTime = 0;
+                        sound.play();
+                    }
+                    if (exhaust) {
+                        exhaust.currentTime = 0;
+                        exhaust.play();
+                    }
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    if (sound) {
+                        sound.pause();
+                        sound.currentTime = 0;
+                    }
+                    if (exhaust) {
+                        exhaust.pause();
+                        exhaust.currentTime = 0;
+                    }
+                });
+            });
+        }
+
+        // Initialize hover sounds when the page loads
+        document.addEventListener('DOMContentLoaded', setupCarHoverSounds);
+    </script>
+
+    <!-- Add new audio elements -->
+    <audio id="icon-supercars" preload="auto">
+        <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b6e7b.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="icon-hypercars" preload="auto">
+        <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b6e7b.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="icon-japanese" preload="auto">
+        <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b6e7b.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="icon-american" preload="auto">
+        <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b6e7b.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="icon-sports" preload="auto">
+        <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b6e7b.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="icon-suvs" preload="auto">
+        <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b6e7b.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="icon-interesting" preload="auto">
+        <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b6e7b.mp3" type="audio/mpeg">
+    </audio>
+</body>
+</html>  
